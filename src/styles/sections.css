@@ -1,0 +1,637 @@
+/* ---------- Navegación ---------- */
+.nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 1.1rem var(--pad);
+  mix-blend-mode: difference;
+}
+.nav__logo {
+  font-weight: 800;
+  font-size: 1.35rem;
+  text-decoration: none;
+  letter-spacing: -0.04em;
+}
+.nav__logo span {
+  color: var(--accent);
+}
+.nav nav {
+  margin-left: auto;
+}
+.nav__links {
+  display: flex;
+  gap: 1.75rem;
+  font-size: 0.92rem;
+}
+.nav__links a {
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size 0.4s var(--ease);
+}
+.nav__links a:hover {
+  background-size: 100% 1px;
+}
+.nav__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.nav__status i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 0 rgb(62 230 193 / 0.6);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  70% {
+    box-shadow: 0 0 0 10px rgb(62 230 193 / 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgb(62 230 193 / 0);
+  }
+}
+
+/* ---------- Escenario 3D fijo ---------- */
+.stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.stage__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1.2s var(--ease);
+}
+.stage.is-ready .stage__canvas {
+  opacity: 1;
+}
+/* Mientras carga el 3D (o si no se carga) se ve un brillo suave en el mismo lugar del modelo. */
+.stage__fallback {
+  position: absolute;
+  right: 8vw;
+  top: 50%;
+  width: min(42vw, 560px);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(62 230 193 / 0.16), transparent 65%);
+  transition: opacity 1.2s var(--ease);
+}
+.stage.is-ready .stage__fallback {
+  opacity: 0;
+}
+
+main,
+.footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: 7rem var(--pad) 5rem;
+  overflow: hidden;
+}
+.hero__bg {
+  position: absolute;
+  left: 50%;
+  bottom: 4vh;
+  translate: -50% 0;
+  z-index: -1;
+  font-size: 19vw;
+  font-weight: 800;
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(238 234 226 / 0.08);
+  user-select: none;
+}
+.hero__inner {
+  max-width: 46rem;
+}
+.hero__title {
+  font-size: clamp(3.4rem, 1.6rem + 8.5vw, 9.5rem);
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -0.055em;
+  margin-bottom: 2rem;
+}
+.hero__title em {
+  font-style: normal;
+  color: var(--accent);
+}
+.line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.06em;
+}
+.line__in {
+  display: inline-block;
+}
+.hero__lead {
+  max-width: 30rem;
+  font-size: clamp(1.1rem, 1rem + 0.5vw, 1.35rem);
+  color: var(--muted);
+  margin-bottom: 2.25rem;
+}
+.hero__lead strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.hero__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+.hero__scroll {
+  position: absolute;
+  left: var(--pad);
+  bottom: 2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.hero__scroll span {
+  position: relative;
+  width: 1px;
+  height: 42px;
+  background: var(--line);
+  overflow: hidden;
+}
+.hero__scroll span::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  animation: drip 1.8s var(--ease) infinite;
+}
+@keyframes drip {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+/* ---------- Capas ---------- */
+.capas__pin {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  align-content: center;
+  gap: 2.5rem 2rem;
+  padding: 6rem var(--pad);
+}
+.capas__head {
+  grid-column: 1;
+}
+.capas__title {
+  font-size: clamp(2.2rem, 1.4rem + 3.4vw, 4.4rem);
+}
+.capas__steps {
+  grid-column: 1;
+  display: grid;
+}
+.capa {
+  max-width: 28rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--line);
+}
+.capa__num {
+  font-size: 0.85rem;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.capa h3 {
+  font-size: clamp(1.8rem, 1.3rem + 2vw, 3rem);
+  margin: 0.4rem 0 0.7rem;
+}
+.capa p {
+  color: var(--muted);
+}
+.capas__progress {
+  display: none;
+}
+
+/* Con JavaScript y movimiento permitido, los pasos se apilan y se muestran de a uno. */
+.js-motion .capas__steps {
+  grid-template-areas: 'step';
+}
+.js-motion .capa {
+  grid-area: step;
+  visibility: hidden;
+}
+.js-motion .capa.is-active {
+  visibility: visible;
+}
+.js-motion .capas__progress {
+  display: block;
+  position: absolute;
+  left: var(--pad);
+  bottom: 3rem;
+  width: min(28rem, calc(100% - 2 * var(--pad)));
+  height: 2px;
+  background: var(--line);
+}
+.capas__progress span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+/* ---------- Sobre mí ---------- */
+.about {
+  padding: 18vh var(--pad);
+  max-width: 72rem;
+  background: linear-gradient(transparent, var(--bg) 25%);
+}
+.about__text {
+  font-size: clamp(1.6rem, 1rem + 2.6vw, 3.3rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.about__text .word {
+  display: inline-block;
+}
+
+/* ---------- Proyectos ---------- */
+.work {
+  background: var(--bg);
+}
+.work__pin {
+  padding: 8rem 0 6rem;
+  overflow: hidden;
+}
+.work__head {
+  padding: 0 var(--pad);
+  margin-bottom: 3rem;
+}
+.work__track {
+  display: flex;
+  gap: 2rem;
+  padding: 0 var(--pad);
+  width: max-content;
+}
+.card {
+  position: relative;
+  width: min(46vw, 640px);
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--bg-2);
+  overflow: hidden;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #101114;
+}
+/* La imagen es 15 % más grande que su marco: ese sobrante es el recorrido del parallax. */
+.card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  scale: 1.15;
+}
+.card__body {
+  padding: 1.6rem 1.75rem 1.9rem;
+}
+.card__tag {
+  font-size: 0.8rem;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+}
+.card h3 {
+  font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.4rem);
+  margin: 0.5rem 0 0.75rem;
+}
+.card__body > p:not(.card__tag) {
+  color: var(--muted);
+  margin-bottom: 1.25rem;
+}
+.card__link {
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid var(--accent);
+  padding-bottom: 2px;
+}
+.card__link span {
+  display: inline-block;
+  transition: transform 0.4s var(--ease);
+}
+.card__link:hover span {
+  transform: translate(3px, -3px);
+}
+.card__link--muted {
+  color: var(--muted);
+  border-color: var(--line);
+}
+
+/* Portada de Mollet hecha con CSS (el proyecto aún no tiene capturas). */
+.card__media--mollet {
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 20% 20%, rgb(255 179 71 / 0.22), transparent 45%),
+    radial-gradient(circle at 85% 80%, rgb(62 230 193 / 0.18), transparent 50%),
+    #101114;
+}
+.mollet-cover {
+  display: grid;
+  gap: 0.35rem;
+  width: 62%;
+  padding: 1.5rem 1.6rem;
+  border-radius: 18px;
+  background: linear-gradient(140deg, #1d1f24, #121317);
+  border: 1px solid rgb(238 234 226 / 0.1);
+  box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.7);
+  rotate: -6deg;
+}
+.mollet-cover__logo {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--warm);
+}
+.mollet-cover__amount {
+  font-size: clamp(1.4rem, 1rem + 1.6vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.mollet-cover__row {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.mollet-cover__row b {
+  color: var(--accent);
+}
+
+/* ---------- Experiencia ---------- */
+.exp {
+  padding: 16vh var(--pad);
+  background: var(--bg);
+}
+.exp h2 {
+  margin-bottom: 4rem;
+}
+.exp__list {
+  position: relative;
+  display: grid;
+  gap: 3.5rem;
+  padding-left: 2.5rem;
+  max-width: 48rem;
+}
+.exp__line {
+  position: absolute;
+  left: 0;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 1px;
+  background: var(--line);
+}
+.exp__line span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: top;
+}
+.exp__item {
+  position: relative;
+}
+.exp__item::before {
+  content: '';
+  position: absolute;
+  left: calc(-2.5rem - 5px);
+  top: 0.7rem;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2px solid var(--accent);
+}
+.exp__item h3 {
+  font-size: clamp(1.8rem, 1.3rem + 2vw, 3rem);
+  margin-bottom: 0.5rem;
+}
+.exp__role {
+  font-weight: 500;
+}
+.exp__stack {
+  color: var(--muted);
+}
+
+/* ---------- Stack (cintas) ---------- */
+.stack {
+  padding: 6vh 0 14vh;
+  background: var(--bg);
+  overflow: hidden;
+}
+.marquee {
+  display: flex;
+  width: max-content;
+  border-block: 1px solid var(--line);
+}
+.marquee--alt {
+  margin-top: -1px;
+}
+.marquee__row {
+  display: flex;
+  flex: none;
+}
+.marquee__row span {
+  padding: 1.2rem 1.6rem;
+  font-size: clamp(1.6rem, 1rem + 3vw, 3.6rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+.marquee__row span::after {
+  content: '✦';
+  margin-left: 3.2rem;
+  font-size: 0.45em;
+  vertical-align: middle;
+  color: var(--accent);
+}
+.marquee--alt span {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--ink);
+}
+
+/* ---------- Contacto ---------- */
+.contact {
+  min-height: 90svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 10vh var(--pad);
+  background: radial-gradient(ellipse at 50% 110%, rgb(62 230 193 / 0.14), transparent 60%), var(--bg);
+}
+.contact__title {
+  font-size: clamp(3.2rem, 1.4rem + 9vw, 10rem);
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -0.055em;
+  margin-bottom: 3rem;
+}
+.contact__title em {
+  font-style: normal;
+  color: var(--accent);
+}
+.contact__mail {
+  align-self: flex-start;
+  display: grid;
+  gap: 0.2rem;
+  padding: 1.3rem 2rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: clamp(1rem, 0.8rem + 1vw, 1.6rem);
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.4s var(--ease), background-color 0.4s var(--ease);
+}
+.contact__mail:hover {
+  border-color: var(--accent);
+  background: rgb(62 230 193 / 0.06);
+}
+.contact__mail small {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+.contact__links {
+  display: flex;
+  gap: 2rem;
+  margin-top: 2.5rem;
+}
+.contact__links a {
+  text-decoration: none;
+  color: var(--muted);
+  transition: color 0.3s;
+}
+.contact__links a:hover {
+  color: var(--ink);
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 2rem var(--pad);
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem;
+  color: var(--muted);
+  background: var(--bg);
+}
+
+/* En escritorio la sección de proyectos ocupa exactamente una pantalla (está fijada),
+   así que el ancho de la tarjeta también depende del alto de la ventana para que no se corte. */
+@media (min-width: 900px) {
+  .js-motion .work__pin {
+    height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5rem 0 1.5rem;
+  }
+  .work__head {
+    margin-bottom: 2rem;
+  }
+  .work__head h2 {
+    font-size: clamp(2.2rem, 1rem + 3vw, 4rem);
+  }
+  .card {
+    width: min(46vw, 640px, calc((100svh - 464px) * 1.78));
+  }
+  .card__media {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* Sin animaciones (prefers-reduced-motion): no hay scroll horizontal, las tarjetas se acomodan en filas. */
+html:not(.js-motion) .work__track {
+  flex-wrap: wrap;
+  width: auto;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 899px) {
+  .nav__links,
+  .nav__status {
+    display: none;
+  }
+  .stage__fallback {
+    right: 50%;
+    top: 30%;
+    width: 80vw;
+    transform: translate(50%, -50%);
+  }
+  .hero {
+    align-items: flex-end;
+    padding-bottom: 6.5rem;
+  }
+  .hero__scroll {
+    display: none;
+  }
+  .capas__pin {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    align-content: end;
+    padding-bottom: 5rem;
+  }
+  /* En móvil el título no cabe junto al modelo: se oculta a la vista pero no a los lectores de pantalla. */
+  .capas__head {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .js-motion .capas__progress {
+    bottom: 2.5rem;
+  }
+  .capa {
+    background: linear-gradient(transparent, var(--bg) 30%);
+  }
+  .work__track {
+    flex-direction: column;
+    width: auto;
+  }
+  .card {
+    width: 100%;
+  }
+}

@@ -1,0 +1,69 @@
+/* ---------- Cursor personalizado (solo con mouse) ---------- */
+.cursor {
+  display: none;
+}
+.has-cursor .cursor {
+  display: block;
+}
+.cursor__dot,
+.cursor__ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 90;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.cursor__dot {
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background: var(--accent);
+}
+.cursor__ring {
+  width: 38px;
+  height: 38px;
+  margin: -19px 0 0 -19px;
+  border: 1px solid rgb(238 234 226 / 0.5);
+  transition: width 0.35s var(--ease), height 0.35s var(--ease), margin 0.35s var(--ease), background-color 0.35s,
+    border-color 0.35s;
+}
+.cursor.is-hover .cursor__ring {
+  width: 72px;
+  height: 72px;
+  margin: -36px 0 0 -36px;
+  background: rgb(62 230 193 / 0.1);
+  border-color: var(--accent);
+}
+
+/* ---------- Aviso (al copiar el correo) ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 2rem;
+  z-index: 95;
+  padding: 0.8rem 1.3rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+  font-size: 0.9rem;
+  translate: -50% 150%;
+  opacity: 0;
+  transition: translate 0.5s var(--ease), opacity 0.5s var(--ease);
+  pointer-events: none;
+}
+.toast.is-visible {
+  translate: -50% 0;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

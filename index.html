@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jhamile Macavilca · Desarrolladora Full-Stack</title>
+    <meta name="description" content="Jhamile Macavilca, desarrolladora full-stack en Lima. Entiendo el negocio y lo construyo por capas: de la base de datos a la interfaz." />
+    <meta name="theme-color" content="#0b0c0e" />
+    <meta property="og:title" content="Jhamile Macavilca · Desarrolladora Full-Stack" />
+    <meta property="og:description" content="Del modelo de datos a la interfaz animada. Proyectos con .NET, Laravel, Spring Boot, React y Three.js." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+
+    <div class="cursor" aria-hidden="true"><span class="cursor__dot"></span><span class="cursor__ring"></span></div>
+
+    <header class="nav">
+      <a class="nav__logo" href="#inicio" aria-label="JM. Ir al inicio">JM<span>.</span></a>
+      <nav aria-label="Principal">
+        <ul class="nav__links">
+          <li><a href="#capas">Cómo construyo</a></li>
+          <li><a href="#proyectos">Proyectos</a></li>
+          <li><a href="#experiencia">Experiencia</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+      <span class="nav__status"><i></i>Disponible</span>
+    </header>
+
+    <!-- El canvas 3D se monta aquí; queda fijo detrás del hero y de la sección de capas. -->
+    <div class="stage" aria-hidden="true">
+      <div class="stage__fallback"></div>
+      <canvas class="stage__canvas"></canvas>
+    </div>
+
+    <main id="contenido">
+      <!-- 1. Hero -->
+      <section class="hero" id="inicio">
+        <p class="hero__bg" aria-hidden="true" data-speed="0.6">FULL&nbsp;STACK</p>
+        <div class="hero__inner">
+          <p class="eyebrow hero__eyebrow">Desarrolladora full-stack · Lima, Perú</p>
+          <h1 class="hero__title">
+            <span class="line"><span class="line__in">Jhamile</span></span>
+            <span class="line"><span class="line__in">Macavilca<em>.</em></span></span>
+          </h1>
+          <p class="hero__lead">Entiendo el negocio y lo construyo <strong>por capas</strong>: de la base de datos a la interfaz que se mueve contigo.</p>
+          <div class="hero__cta">
+            <a class="btn btn--solid" data-magnetic href="#proyectos"><span>Ver proyectos</span></a>
+            <a class="btn" data-magnetic href="#contacto"><span>Hablemos</span></a>
+          </div>
+        </div>
+        <div class="hero__scroll" aria-hidden="true"><span></span>Scroll</div>
+      </section>
+
+      <!-- 2. Capas (sección fijada: el modelo 3D se separa capa por capa) -->
+      <section class="capas" id="capas" aria-labelledby="capas-titulo">
+        <div class="capas__pin">
+          <div class="capas__head">
+            <p class="eyebrow">Cómo construyo</p>
+            <h2 id="capas-titulo" class="capas__title">Cuatro capas,<br />un solo sistema.</h2>
+          </div>
+          <ol class="capas__steps">
+            <li class="capa" data-step="0">
+              <span class="capa__num">01</span>
+              <h3>Datos</h3>
+              <p>Primero el modelo: tablas, relaciones y restricciones en PostgreSQL, SQL Server, MySQL o MongoDB.</p>
+            </li>
+            <li class="capa" data-step="1">
+              <span class="capa__num">02</span>
+              <h3>Dominio</h3>
+              <p>Las reglas del negocio con pruebas: cuotas por sistema francés, mora, saldos que nunca quedan negativos.</p>
+            </li>
+            <li class="capa" data-step="2">
+              <span class="capa__num">03</span>
+              <h3>API</h3>
+              <p>APIs REST con JWT y roles en ASP.NET Core, Laravel, Spring Boot y NestJS.</p>
+            </li>
+            <li class="capa" data-step="3">
+              <span class="capa__num">04</span>
+              <h3>Interfaz</h3>
+              <p>React, Vue y Next.js. Y cuando suma a la experiencia: animación con GSAP y 3D con Three.js, como esta página.</p>
+            </li>
+          </ol>
+          <div class="capas__progress" aria-hidden="true"><span></span></div>
+        </div>
+      </section>
+
+      <!-- 3. Sobre mí: el texto se "enciende" palabra por palabra con el scroll -->
+      <section class="about" aria-label="Sobre mí">
+        <p class="eyebrow">Sobre mí</p>
+        <p class="about__text" data-reveal-words>
+          Estudio el último ciclo de Diseño y Desarrollo de Software en Tecsup y hago prácticas como desarrolladora.
+          Antes de escribir código defino los requerimientos y las reglas; después construyo, pruebo y despliego.
+          Me gusta que lo que hago funcione bien por dentro y se sienta bien por fuera.
+        </p>
+      </section>
+
+      <!-- 4. Proyectos: scroll horizontal en escritorio, lista vertical en móvil -->
+      <section class="work" id="proyectos" aria-labelledby="proyectos-titulo">
+        <div class="work__pin">
+          <div class="work__head">
+            <p class="eyebrow">Proyectos</p>
+            <h2 id="proyectos-titulo">Lo que he construido</h2>
+          </div>
+          <div class="work__track">
+            <article class="card" data-tilt>
+              <div class="card__media">
+                <img src="/img/prestafacil-640.webp" srcset="/img/prestafacil-640.webp 640w, /img/prestafacil-1280.webp 1280w" sizes="(min-width: 900px) 46vw, 92vw" width="1280" height="800" alt="Pantallas de PrestaFácil: panel, evaluación crediticia y recibo de pago" loading="lazy" decoding="async" />
+              </div>
+              <div class="card__body">
+                <p class="card__tag">.NET · React · SQL Server</p>
+                <h3>PrestaFácil</h3>
+                <p>Gestión de préstamos: evaluación crediticia, cronograma por sistema francés, cobranza con mora y reportes por rol. 143 pruebas automáticas.</p>
+                <a class="card__link" href="https://github.com/jhamile4/prestafacil" target="_blank" rel="noopener">Ver código <span aria-hidden="true">↗</span></a>
+              </div>
+            </article>
+
+            <article class="card" data-tilt>
+              <div class="card__media card__media--mollet">
+                <div class="mollet-cover" aria-hidden="true">
+                  <span class="mollet-cover__logo">Mollet</span>
+                  <span class="mollet-cover__amount">S/ 1,250.00</span>
+                  <span class="mollet-cover__row"><b>→</b> Transferencia segura · idempotente</span>
+                </div>
+              </div>
+              <div class="card__body">
+                <p class="card__tag">Java 21 · Spring Boot · PostgreSQL</p>
+                <h3>Mollet</h3>
+                <p>API de billetera digital: transferencias con bloqueo pesimista, idempotencia, límite diario y pruebas de concurrencia con Testcontainers.</p>
+                <a class="card__link" href="https://github.com/jhamile4/mollet" target="_blank" rel="noopener">Ver código <span aria-hidden="true">↗</span></a>
+              </div>
+            </article>
+
+            <article class="card" data-tilt>
+              <div class="card__media">
+                <img src="/img/control-asistencia-640.webp" srcset="/img/control-asistencia-640.webp 640w, /img/control-asistencia-1280.webp 1280w" sizes="(min-width: 900px) 46vw, 92vw" width="1280" height="800" alt="Pantallas de Control de Asistencia: resumen del día y reporte por área" loading="lazy" decoding="async" />
+              </div>
+              <div class="card__body">
+                <p class="card__tag">Laravel · Vue 3 · MySQL</p>
+                <h3>Control de Asistencia</h3>
+                <p>Entradas y salidas con cálculo de tardanza, empleados por rol y reportes por área. API con Sanctum y frontend con Pinia.</p>
+                <a class="card__link" href="https://github.com/jhamile4/control-asistencia" target="_blank" rel="noopener">Ver código <span aria-hidden="true">↗</span></a>
+              </div>
+            </article>
+
+            <article class="card" data-tilt>
+              <div class="card__media">
+                <img src="/img/crecio-640.webp" srcset="/img/crecio-640.webp 640w, /img/crecio-1280.webp 1280w" sizes="(min-width: 900px) 46vw, 92vw" width="1280" height="800" alt="Portada de CRECIO, plataforma para negocios y emprendedores" loading="lazy" decoding="async" />
+              </div>
+              <div class="card__body">
+                <p class="card__tag">React · Node.js · Stripe</p>
+                <h3>CRECIO</h3>
+                <p>Proyecto de tesis: tiendas de emprendedores, pagos con Stripe y un panel con inventario, ventas y marketing con IA.</p>
+                <span class="card__link card__link--muted">Repositorio privado</span>
+              </div>
+            </article>
+
+            <article class="card" data-tilt>
+              <div class="card__media">
+                <img src="/img/strata-erp-640.webp" srcset="/img/strata-erp-640.webp 640w, /img/strata-erp-1280.webp 1280w" sizes="(min-width: 900px) 46vw, 92vw" width="1280" height="800" alt="Dashboard de inventario de Strata ERP" loading="lazy" decoding="async" />
+              </div>
+              <div class="card__body">
+                <p class="card__tag">Next.js · Prisma · PostgreSQL</p>
+                <h3>Strata ERP</h3>
+                <p>Prototipo de inventario con alertas de reposición, márgenes por producto y vistas distintas según el rol.</p>
+                <a class="card__link" href="https://github.com/jhamile4/saas-enterprise-erp" target="_blank" rel="noopener">Ver código <span aria-hidden="true">↗</span></a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Experiencia: la línea de tiempo se dibuja con el scroll -->
+      <section class="exp" id="experiencia" aria-labelledby="exp-titulo">
+        <p class="eyebrow">Experiencia</p>
+        <h2 id="exp-titulo">Dónde aprendo haciendo</h2>
+        <div class="exp__list">
+          <span class="exp__line" aria-hidden="true"><span></span></span>
+          <div class="exp__item">
+            <h3>Laboral.AI</h3>
+            <p class="exp__role">Prácticas · desarrollo full-stack</p>
+            <p class="exp__stack">NestJS · Next.js · MongoDB</p>
+          </div>
+          <div class="exp__item">
+            <h3>DevDatep</h3>
+            <p class="exp__role">Prácticas · desarrollo web</p>
+            <p class="exp__stack">Laravel · PHP</p>
+          </div>
+          <div class="exp__item">
+            <h3>Tecsup</h3>
+            <p class="exp__role">Diseño y Desarrollo de Software · último ciclo</p>
+            <p class="exp__stack">.NET · Java · Python · bases de datos · DevOps</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Stack: dos cintas que se mueven en sentido contrario y reaccionan a la velocidad del scroll -->
+      <section class="stack" aria-label="Tecnologías">
+        <div class="marquee" data-direction="1">
+          <div class="marquee__row">
+            <span>C#</span><span>ASP.NET Core</span><span>Java</span><span>Spring Boot</span><span>PHP</span><span>Laravel</span><span>Node.js</span><span>NestJS</span><span>PostgreSQL</span><span>SQL Server</span><span>MongoDB</span>
+          </div>
+        </div>
+        <div class="marquee marquee--alt" data-direction="-1">
+          <div class="marquee__row">
+            <span>React</span><span>Next.js</span><span>Vue 3</span><span>TypeScript</span><span>GSAP</span><span>Three.js</span><span>Tailwind</span><span>Docker</span><span>GitHub Actions</span><span>JWT</span><span>Vite</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Contacto -->
+      <section class="contact" id="contacto" aria-labelledby="contacto-titulo">
+        <p class="eyebrow">Contacto</p>
+        <h2 id="contacto-titulo" class="contact__title">¿Construimos<br />algo<em>?</em></h2>
+        <button class="contact__mail" type="button" data-magnetic data-copy="jhamile.nolasco.dev@gmail.com">
+          <span>jhamile.nolasco.dev@gmail.com</span>
+          <small data-copy-label>Clic para copiar</small>
+        </button>
+        <ul class="contact__links">
+          <li><a href="https://github.com/jhamile4" target="_blank" rel="noopener">GitHub ↗</a></li>
+          <li><a href="https://www.linkedin.com/in/jhamile-jhersy-macavilca-nolasco-239800361/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>© 2026 Jhamile Macavilca</p>
+      <p>Hecho con Vite, GSAP y Three.js · <a href="https://github.com/jhamile4/portafolio-3d" target="_blank" rel="noopener">código</a></p>
+    </footer>
+
+    <div class="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
