@@ -3,7 +3,7 @@
 Landing personal hecha como demo de **frontend creativo**: hero 3D con Three.js, scroll con parallax,
 animaciones con GSAP + ScrollTrigger y micro-interacciones, sin perder rendimiento.
 
-> 🌐 **En vivo:** _pendiente de despliegue_
+> 🌐 **En vivo:** https://portafolio-3d-navy.vercel.app/ · desplegado en Vercel
 
 La idea de diseño sale de cómo trabajo: **construyo por capas** (datos → dominio → API → interfaz).
 El modelo 3D son cuatro placas apiladas; al hacer scroll se separan y se ilumina la capa de la que habla el texto.
@@ -105,15 +105,18 @@ ScrollTrigger, así ambos usan el mismo reloj. En pantallas táctiles se deja el
 
 ### Lighthouse
 
-Medido con Lighthouse 12 sobre la versión compilada (`npm run build && npm run preview`), en local:
+Medido con Lighthouse 12 sobre el sitio publicado en Vercel (dos corridas por modo):
 
 | | Performance | Accesibilidad | Buenas prácticas | SEO |
 |---|---|---|---|---|
-| Escritorio | 99–100 | 100 | 100 | 100 |
-| Móvil (simulado, CPU 4× más lenta) | 96 | 100 | 100 | 100 |
+| Escritorio | 100 | 100 | 100 | 100 |
+| Móvil (simulado: red 4G lenta y CPU 4× más lenta) | 94–99 | 100 | 100 | 100 |
 
-Escritorio: FCP 0.4–0.6 s · LCP 0.5–0.6 s · TBT 60–70 ms · CLS 0.01.
-Antes de mover el 3D al worker, la misma página sacaba 71 en escritorio (TBT de 1.1 s).
+Escritorio: FCP 0.4–0.5 s · LCP 0.4–0.5 s · TBT 0–30 ms · CLS 0.01.
+Móvil: FCP 1.3–1.6 s · LCP 1.3–1.6 s · TBT 130–260 ms · CLS 0.
+
+Antes de mover el 3D al worker, la misma página sacaba 71 en escritorio (TBT de 1.1 s): Lighthouse usa
+Chrome sin GPU y compilar los shaders bloqueaba el hilo principal.
 
 ## Ejecutar en local
 
